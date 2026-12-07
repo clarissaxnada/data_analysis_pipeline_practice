@@ -1,5 +1,15 @@
-# target : dependencies
-#     command (starts with a TAB)
+# Clean up previous outputs if rerunning
+.PHONY : all clean
+
+all : report/count_report.html
+
+clean :
+	rm -f results/isles.dat results/figure/isles.png
+	rm -f results/abyss.dat results/figure/abyss.png
+	rm -f results/last.dat results/figure/last.png
+	rm -f results/sierra.dat results/figure/sierra.png
+	rm -f report/count_report.html
+	rm -rf report/count_report_files
 
 # Create .dat files
 results/isles.dat : data/isles.txt scripts/wordcount.py
@@ -24,16 +34,3 @@ results/figure/sierra.png : results/sierra.dat scripts/plotcount.py
 # Render the report with all figures
 report/count_report.html : report/count_report.qmd results/figure/isles.png results/figure/abyss.png results/figure/last.png results/figure/sierra.png
 	quarto render report/count_report.qmd
-
-# Clean up previous outputs if rerunning
-.PHONY : all clean
-
-all : report/count_report.html
-
-clean :
-	rm -f results/isles.dat results/figure/isles.png
-	rm -f results/abyss.dat results/figure/abyss.png
-	rm -f results/last.dat results/figure/last.png
-	rm -f results/sierra.dat results/figure/sierra.png
-	rm -f report/count_report.html
-	rm -rf report/count_report_files
